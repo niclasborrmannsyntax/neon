@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prisma + Neon + Vercel Example
 
-## Getting Started
+This project demonstrates a minimal full-stack flow with:
 
-First, run the development server:
+- Next.js App Router
+- Prisma ORM
+- Neon Postgres
+- Vercel deployment
+
+The landing page includes:
+
+- A form to create an entry (`name`, `message`)
+- A list of existing entries (newest first)
+- A delete button for each entry
+
+All writes are done through Next.js Server Actions and persisted with Prisma.
+
+## 1) Install dependencies
+
+```bash
+npm install
+```
+
+## 2) Configure Neon connection strings
+
+Copy `.env.example` to `.env` and set both values:
+
+- `DATABASE_URL`: pooled Neon connection string (`-pooler` host)
+- `DIRECT_URL`: direct Neon connection string (non-pooler host), used by Prisma migrations
+
+Example commands:
+
+```bash
+cp .env.example .env
+```
+
+## 3) Create the database table with Prisma
+
+Run the initial migration:
+
+```bash
+npx prisma migrate dev --name init_entry_model
+```
+
+This creates the `Entry` table in Neon and generates Prisma Client.
+
+## 4) Start the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and test:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create a new entry using the form.
+2. Confirm it appears in the list at the top.
+3. Delete an entry and confirm it disappears.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 5) Deploy to Vercel
 
-## Learn More
+1. Push this repo to GitHub.
+2. Import the repo in Vercel.
+3. In Vercel project settings, add:
+   - `DATABASE_URL`
+   - `DIRECT_URL`
+4. Deploy.
 
-To learn more about Next.js, take a look at the following resources:
+After deployment, the same create/list/delete behavior runs against your Neon database.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `prisma/schema.prisma`: Prisma datasource + `Entry` model
+- `lib/prisma.ts`: Prisma client singleton
+- `app/actions.ts`: Server Actions (`createEntry`, `deleteEntry`)
+- `app/page.tsx`: List + form UI and action wiring
