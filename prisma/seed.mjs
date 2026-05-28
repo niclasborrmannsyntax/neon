@@ -12,6 +12,20 @@ const adapter = isVercel
 
 const prisma = new PrismaClient({ adapter });
 
+// const isProdEnv = process.env.VERCEL_ENV === "production";
+
+// if (isProdEnv) {
+//   console.log("Auto-seed disabled for this environment.");
+//   process.exit(0);
+// }
+
+// const count = await prisma.author.count();
+
+// if (count > 0) {
+//   console.log("Seed already applied. Skipping.");
+//   process.exit(0);
+// }
+
 async function main() {
   const seedEntries = [
     {
