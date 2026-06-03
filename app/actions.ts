@@ -27,7 +27,7 @@ export async function createEntry(formData: FormData) {
     },
   });
 
-  revalidatePath("/");
+  revalidatePath("/guestbook");
 }
 
 export async function deleteEntry(entryId: string) {
@@ -41,5 +41,5 @@ export async function deleteEntry(entryId: string) {
     },
   });
 
-  revalidatePath("/");
+  revalidatePath("/guestbook");
 }

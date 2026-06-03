@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Prisma + Neon on Vercel Example",
+  title: "Password Hashing Playground",
   description:
-    "Basic CRUD example with Next.js Server Actions, Prisma, and Neon.",
+    "Small Next.js landing page demonstrating custom salting + hashing and Argon2 with server functions.",
 };
 
 export default function RootLayout({
